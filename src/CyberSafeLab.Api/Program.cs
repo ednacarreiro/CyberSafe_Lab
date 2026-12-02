@@ -25,7 +25,7 @@ builder.Services.AddSingleton<IScenarioCreatorRegistry, ScenarioCreatorRegistry>
 builder.Services.AddTransient<CreateIncidentScenario>();
 var app = builder.Build();
 app.Use(async (ctx, next) => { ctx.Response.Headers["X-Content-Type-Options"] = "nosniff"; await next(ctx); });
-app.MapGet("/health", () => Results.Ok(new { status = "ok", atividade = "CyberSafe Lab", fase = "semana-1" }));
+app.MapGet("/health", () => Results.Ok(new { status = "ok", atividade = "CyberSafe Lab", fase = "semana-1, 2 e 3" }));
 app.MapGet("/", (GetRegistration handler) => Results.Ok(new { projeto = "CyberSafe Lab", registo = handler.Execute() }));
 app.MapGet("/registo-atividade", (GetRegistration handler) => Results.Json(handler.Execute()));
 ConfigurationEndpoints.Map(app);

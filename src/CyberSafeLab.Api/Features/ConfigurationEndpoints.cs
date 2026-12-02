@@ -15,6 +15,6 @@ public static class ConfigurationEndpoints
 <label for="instrucoes">Instruções</label><textarea id="instrucoes" name="instrucoes" rows="3">Analisar o incidente, identificar o risco e propor uma medida corretiva.</textarea>
 <label for="cenario">Cenário</label><select id="cenario" name="cenario"><option value="phishing">Phishing</option><option value="acesso_nao_autorizado">Acesso não autorizado</option><option value="configuracao_insegura">Configuração insegura</option></select>
 <label for="dificuldade">Dificuldade</label><select id="dificuldade" name="dificuldade"><option value="inicial">Inicial</option><option value="intermedia">Intermédia</option></select>
-<p><small>Versão académica de demonstração — Semana 1.</small></p></main></body></html>
+<p><small>Versão académica de demonstração — Semana 1, 2 e 3.</small></p></main></body></html>
 """;
 }
