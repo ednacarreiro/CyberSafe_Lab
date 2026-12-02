@@ -1,3 +1,17 @@
+# CyberSafe Lab – Entrega Semanas 2 e 3 (Padrão de Criação)
+
+**Padrão implementado:** Factory Method (GoF) aplicado à construção de cenários educativos de cibersegurança. O projeto preserva os cinco endpoints REST Inven!RA e mantém o serviço Provide activity por implementar nesta fase.
+
+**Documentos principais:** `docs/Factory_Method_Justificacao.md`, `docs/Diagrama_Componentes_Factory_Method.md`, `docs/Diagrama_Sequencia_Factory_Method.md` (e versões `.puml`).
+
+**Novos endpoints de demonstração (não são serviços Inven!RA):** `GET /demo/cenarios` e `GET /demo/cenarios/phishing` (também `acesso_nao_autorizado`, `configuracao_insegura`).
+
+**Teste Windows:** `dotnet build src/CyberSafeLab.Api/CyberSafeLab.Api.csproj`; depois `dotnet run --project src/CyberSafeLab.Api`; num segundo PowerShell: `./tests/Testar-Servicos.ps1`. Se já estiver publicado no Render, usar `./tests/Testar-Servicos.ps1 -BaseUrl https://cybersafe-lab-invenira.onrender.com` após atualizar o repositório e publicar a nova versão.
+
+**Atenção:** o projeto deve continuar com `PUBLIC_BASE_URL=https://cybersafe-lab-invenira.onrender.com` no Render. Não enviar `LMS UserID` para o Activity Provider: a Inven!RA substitui o identificador antes do pedido ao serviço.
+
+---
+
 # CyberSafe Lab — Clean Architecture + Vertical Slices — ASP.NET Core 10
 
 Projeto académico para Arquitetura e Padrões de Software — Semana 1, 16–22 de novembro de 2026.

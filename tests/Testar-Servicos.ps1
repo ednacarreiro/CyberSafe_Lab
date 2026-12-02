@@ -38,4 +38,19 @@ try {
   Verificar ($status -eq 404) 'Provide activity ainda não implementado (404)'
 }
 
-Write-Host 'Todos os testes HTTP passaram.' -ForegroundColor Green
+# Demonstração do padrão de criação, fora dos cinco serviços Inven!RA.
+$types = Invoke-RestMethod "$BaseUrl/demo/cenarios"
+Verificar ($types.tipos.Count -eq 3) 'Registry disponibiliza os três criadores'
+foreach ($tipo in @('phishing', 'acesso_nao_autorizado', 'configuracao_insegura')) {
+  $scenario = Invoke-RestMethod "$BaseUrl/demo/cenarios/$tipo"
+  Verificar ($scenario.code -eq $tipo -and $scenario.recommendedActions.Count -gt 0) "Factory Method cria o cenário: $tipo"
+}
+try {
+  Invoke-WebRequest "$BaseUrl/demo/cenarios/desconhecido" -UseBasicParsing | Out-Null
+  throw 'FALHOU: cenário desconhecido deve devolver 404.'
+} catch {
+  if ($_.Exception.Message -like 'FALHOU:*') { throw }
+  Verificar ([int]$_.Exception.Response.StatusCode -eq 404) 'Cenário desconhecido devolve 404'
+}
+
+Write-Host 'Todos os testes HTTP passaram.'  -ForegroundColor Green

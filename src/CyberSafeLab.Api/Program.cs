@@ -7,6 +7,8 @@ using CyberSafeLab.Application.Features.Registration;
 using CyberSafeLab.Infrastructure.Hosting;
 using CyberSafeLab.Infrastructure.Repositories;
 using CyberSafeLab.Api.Features;
+using CyberSafeLab.Application.Features.Scenarios;
+using CyberSafeLab.Infrastructure.Scenarios;
 
 var builder = WebApplication.CreateBuilder(args);
 var portText = Environment.GetEnvironmentVariable("PORT");
@@ -19,6 +21,8 @@ builder.Services.AddTransient<GetParameters>();
 builder.Services.AddTransient<DeployActivity>();
 builder.Services.AddTransient<GetAvailableAnalytics>();
 builder.Services.AddTransient<GetActivityAnalytics>();
+builder.Services.AddSingleton<IScenarioCreatorRegistry, ScenarioCreatorRegistry>();
+builder.Services.AddTransient<CreateIncidentScenario>();
 var app = builder.Build();
 app.Use(async (ctx, next) => { ctx.Response.Headers["X-Content-Type-Options"] = "nosniff"; await next(ctx); });
 app.MapGet("/health", () => Results.Ok(new { status = "ok", atividade = "CyberSafe Lab", fase = "semana-1" }));
@@ -27,5 +31,6 @@ app.MapGet("/registo-atividade", (GetRegistration handler) => Results.Json(handl
 ConfigurationEndpoints.Map(app);
 DeployEndpoints.Map(app);
 AnalyticsEndpoints.Map(app);
+ScenarioEndpoints.Map(app);
 // Sexto serviço (Provide activity) fica intencionalmente por implementar nesta semana.
 app.Run();
